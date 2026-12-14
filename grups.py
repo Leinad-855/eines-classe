@@ -15,7 +15,11 @@ f.close()
 parser = argparse.ArgumentParser()
 parser.add_argument("-m", "--mida", type=int, help="Crea grups amb el nombre d'integrants establerts")
 parser.add_argument("-g", "--grups", type=int, help="Crea el nombre de grups establerts")
+parser.add_argument("--llavor", type=int, help="Modifica la llavor per que els resultats no siguin aleatoris")
 args = parser.parse_args()
+
+if args.llavor != None:
+    random.seed(args.llavor)
 
 def _crear_grups(mida: int, ngrups: int):
     npersones = len(persones)        
