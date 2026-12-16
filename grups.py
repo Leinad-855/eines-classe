@@ -44,15 +44,16 @@ def _crear_grups(mida: int, ngrups: int):
 
         grups.append(grup)
 
-    print(grups)
-
     while max(len(g) for g in grups) - min(len(g) for g in grups) > 1:      #Nivela los grupos para que tengan
         largest_grup = max(grups, key=len)                                  #el mismo número de integrantes con una
         shortest_grup = min(grups, key=len)                                 # diferéncia de 1 persona 
     
         shortest_grup.append(largest_grup.pop())
 
-    print(grups)
+    p = 0
+    for i in grups:
+        p += 1
+        print(f"Grup {p}: {i}")
 
 if args.mida != None:
     _crear_grups(args.mida, None)
