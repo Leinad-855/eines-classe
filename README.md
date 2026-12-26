@@ -8,13 +8,23 @@ Eina per crear grups. Pots decidir la mida o la quantitat de grups.
 
 ### Funcionament
 
-Al iniciar el programa pots pasar 3 arguments:
+Al iniciar el programa has de indicar la ruta o nom del fitxer on es troven els noms dels alumnes amb un -m o -g.
+
+Perquè el programa funcioni els noms han de trobar-se separats cadascún en un línea.
+exemple: 
+
+Arnau Aguilar
+Berta Badia
+Biel Bosch
+Carla Camps
+
+En cas de no fer-se així el programa interpretara tota la línea com un sol nom.
 
 #### -m/--mida
 Aquest argument creara grups amb la mida establerta, en aquest exemple grups de 4 persones.
 
 ```bash
-python3 grups.py -m 4
+python3 grups.py alumnes_exemple.txt -m 4
 ```
 Output:
 ```bash
@@ -31,7 +41,7 @@ Grup 6: ['Marc Mas', 'Gal·la Garcia', 'Júlia Jordà', 'Oriol Ortiz']
 Aquest argument creara la quantitat de grups establerts, en aquest exemple 5 grups.
 
 ```bash
-python3 grups.py -g 5
+python3 grups.py alumnes_exemple.txt -g 5
 ```
 Output:
 ```bash
@@ -47,7 +57,7 @@ Grup 5: ['Biel Bosch', 'Laia López', 'Gal·la Garcia', 'Jan Jiménez']
 Aquest argument es pot fer servir amb -m i -g, serveix per poder reproduïr resultats.
 
 ```bash
-python3 grups.py -m 4 --lavor 42
+python3 grups.py alumnes_exemple.txt -m 4 --lavor 42
 ```
 Output:
 ```bash
