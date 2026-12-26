@@ -1,35 +1,44 @@
 import argparse
 import random
 import math
+from pathlib import Path
 
-persones = []
+def llegir_fitxer(ruta_fitxer: str | Path) -> list[str]:
+    ruta = Path(ruta_fitxer)
+    persones = []
+    f = open(ruta, 'r')
 
-f = open("alumnes_exemple.txt", 'r')
-for line in f:
-    if line == "":
-        continue
-    else:
-        persones.append(line.replace('\n', ""))
-f.close()
+    for line in f:
+        if line == "":
+            continue
+        else:
+            persones.append(line.replace('\n', ""))
+    f.close()
 
-parser = argparse.ArgumentParser()
-parser.add_argument("-m", "--mida", type=int, help="Crea grups amb el nombre d'integrants establerts")
-parser.add_argument("-g", "--grups", type=int, help="Crea el nombre de grups establerts")
-parser.add_argument("--llavor", type=int, help="Modifica la llavor per que els resultats no siguin aleatoris")
-args = parser.parse_args()
+    return persones
 
-if args.llavor != None:
-    random.seed(args.llavor)
-
-def _crear_grups(mida: int, ngrups: int):
+def crear_grups(persones: list[str], mida: int, ngrups: int, llavor: int) -> list[list[str]]:
     npersones = len(persones)        
+    random.seed(llavor)
+    grups = []
+
+    #Per evitar errors:
+    if mida == 0:
+        print("No es poden fer grups de 0 persones")
+        return grups
+    elif ngrups == 0:
+        print("No es poden fer 0 grups")
+        return grups
+    
+    if npersones == 0:
+        print("El fitxer està buit, no es poden fer el grups")
+        return grups
+
 
     if mida == None:
         mida = math.ceil(npersones / ngrups)             #math.ceil redondea hasta el número más grande en caso de decimal
     else:
         ngrups = math.ceil(npersones / mida)  
-
-    grups = []
 
     for _ in range(0, ngrups):                              #Crea grupos según el número de grupos 
         grup = []
@@ -50,12 +59,24 @@ def _crear_grups(mida: int, ngrups: int):
     
         shortest_grup.append(largest_grup.pop())
 
-    p = 0
-    for i in grups:
-        p += 1
-        print(f"Grup {p}: {i}")
+    return grups
 
-if args.mida != None:
-    _crear_grups(args.mida, None)
-elif args.grups != None:
-    _crear_grups(None, args.grups)
+def conf_arguments() -> argparse.Namespace:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("fitxer", help="Ruta al fitxer de text amb els noms (un per línia).")
+    parser.add_argument("-m", "--mida", type=int, help="Crea grups amb el nombre d'integrants establerts")
+    parser.add_argument("-g", "--grups", type=int, help="Crea el nombre de grups establerts")
+    parser.add_argument("--llavor", type=int, help="Modifica la llavor per que els resultats no siguin aleatoris")
+
+    return parser.parse_args()
+
+def main():
+    args = conf_arguments()
+    persones = llegir_fitxer(args.fitxer)
+    grups = crear_grups(persones, args.mida, args.grups, args.llavor)
+
+    for i, grup in enumerate(grups, start=1):
+        print(f"Grup {i} ({len(grup)}): {', '.join(grup)}")
+
+if __name__ == "__main__":
+    main()
