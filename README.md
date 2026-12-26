@@ -12,12 +12,12 @@ Al iniciar el programa has de indicar la ruta o nom del fitxer on es troven els 
 
 Perquè el programa funcioni els noms han de trobar-se separats cadascún en un línea.
 exemple: 
-
-Arnau Aguilar
+```
+Arnau Aguilar 
 Berta Badia
 Biel Bosch
 Carla Camps
-
+```
 En cas de no fer-se així el programa interpretara tota la línea com un sol nom.
 
 #### -m/--mida
